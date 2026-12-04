@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Datos crudos (pesan mucho)
+data/raw/
+
+# Contraseñas
+.env
+
+# Configuración local de VS Code
+.vscode/
