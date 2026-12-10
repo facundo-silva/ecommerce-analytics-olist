@@ -104,16 +104,16 @@ WITH items AS (
     SELECT
         order_id,
         COUNT(*)                  AS cantidad_productos,
-        SUM(price)                AS valor_productos,
-        SUM(freight_value)        AS valor_flete,
-        SUM(price + freight_value) AS valor_venta
+        ROUND (SUM(price, 2))                AS valor_productos,
+        ROUND (SUM(freight_value), 2)        AS valor_flete,
+        ROUND (SUM(price + freight_value),2) AS valor_venta
     FROM stg_order_items
     GROUP BY order_id
 ),
 pagos AS (
     SELECT
         order_id,
-        SUM(payment_value)        AS total_cobrado,
+        ROUND(SUM(payment_value), 2) AS total_cobrado,
         MAX(payment_installments) AS cuotas,
         COUNT(*)                  AS cantidad_pagos
     FROM stg_payments
