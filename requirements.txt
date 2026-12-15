@@ -1,0 +1,1 @@
+pip freeze | findstr /i "pandas sqlalchemy pymysql cryptography python-dotenv ipykernel"
